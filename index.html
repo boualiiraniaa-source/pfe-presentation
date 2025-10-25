@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation PFE - Gestion des Équipements de Sécurité</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background-color: #2a5298;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #1e3c72;
+        }
+
+        section {
+            padding: 4rem 0;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2a5298;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #2a5298;
+        }
+
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 5px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        .actors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .actor {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .actor h3 {
+            color: #2a5298;
+            margin-bottom: 0.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature {
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        .non-functional {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .nf-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nf-item h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        .conclusion-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .conclusion-item {
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .conclusion-item h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Application de Gestion des Équipements de Sécurité</h1>
+            <p>Projet de Fin d'Étude - Développement d'une Application Web Mobile</p>
+            <p>Réalisé par: Raoua Bennasr | Encadré par: Mme Yamna Ettares & Mme Amani Bouaziz</p>
+            <p>Année universitaire 2018-2019</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#specification">Spécification</a></li>
+            <li><a href="#conception">Conception</a></li>
+            <li><a href="#realisation">Réalisation</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <section id="introduction">
+        <div class="container">
+            <h2>Introduction</h2>
+            <div class="content">
+                <p>Ce projet vise à développer une application web et mobile pour la gestion des équipements de sécurité et de lutte contre les incendies dans les bâtiments.</p>
+                
+                <div class="intro-grid">
+                    <div class="card">
+                        <h3>Organisme d'accueil</h3>
+                        <p>Première Consulting est un cabinet d'assistance, de conseil et de formation.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Problématique</h3>
+                        <p>Manque de sécurité de l'information, contrôle manuel, nombreux fichiers manuels, difficulté d'accès aux équipements, redondance des check-lists.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Solution proposée</h3>
+                        <p>Application web mobile pour gérer les équipements, les actions correctives, les contrôles et mettre à jour le calendrier des contrôles.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Méthodologie</h3>
+                        <p>Méthodologie agile SCRUM adoptée pour sa grande capacité d'adaptation au changement grâce à des itérations courtes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specification">
+        <div class="container">
+            <h2>Spécification des Besoins</h2>
+            <div class="content">
+                <h3>Les Acteurs</h3>
+                <div class="actors-grid">
+                    <div class="actor">
+                        <h3>Administrateur</h3>
+                        <p>Gestion complète du système</p>
+                    </div>
+                    <div class="actor">
+                        <h3>Super User</h3>
+                        <p>Gestion des membres et sites</p>
+                    </div>
+                    <div class="actor">
+                        <h3>Technicien</h3>
+                        <p>Gestion des équipements et check-lists</p>
+                    </div>
+                    <div class="actor">
+                        <h3>Contrôleur</h3>
+                        <p>Réalisation des contrôles et actions</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 3rem;">Besoins Fonctionnels</h3>
+                <div class="features-grid">
+                    <div class="feature">
+                        <h3>Gestion des Profils</h3>
+                        <p>Authentification et gestion des comptes utilisateurs</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Gestion des Sites</h3>
+                        <p>Administration des différents sites et locaux</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Gestion des Équipements</h3>
+                        <p>Suivi et gestion des équipements de sécurité</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Gestion des Contrôles</h3>
+                        <p>Planification et suivi des contrôles des équipements</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Gestion des Actions Correctives</h3>
+                        <p>Suivi des actions à entreprendre après contrôle</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Consultation des Statistiques</h3>
+                        <p>Tableaux de bord et rapports sur l'état des équipements</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 3rem;">Besoins Non Fonctionnels</h3>
+                <div class="non-functional">
+                    <div class="nf-item">
+                        <h3>Fiabilité</h3>
+                        <p>Bon fonctionnement sans détection de défaillance</p>
+                    </div>
+                    <div class="nf-item">
+                        <h3>Performance</h3>
+                        <p>Réaction dans un délai précis</p>
+                    </div>
+                    <div class="nf-item">
+                        <h3>Sécurité</h3>
+                        <p>Informations accessibles uniquement aux personnes autorisées</p>
+                    </div>
+                    <div class="nf-item">
+                        <h3>Rapidité</h3>
+                        <p>Réponse aux besoins dans le plus court délai</p>
+                    </div>
+                    <div class="nf-item">
+                        <h3>Extensibilité</h3>
+                        <p>Possibilité d'ajouter ou modifier de nouvelles fonctionnalités</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conception">
+        <div class="container">
+            <h2>Conception</h2>
+            <div class="content">
+                <p>La conception du système a été réalisée à l'aide de diagrammes UML :</p>
+                <div class="intro-grid">
+                    <div class="card">
+                        <h3>Diagramme de Cas d'Utilisation</h3>
+                        <p>Représentation des fonctionnalités du système et des interactions avec les acteurs</p>
+                    </div>
+                    <div class="card">
+                        <h3>Diagramme de Classes</h3>
+                        <p>Modélisation des entités du système et de leurs relations</p>
+                    </div>
+                    <div class="card">
+                        <h3>Diagramme de Séquence</h3>
+                        <p>Illustration des interactions entre objets dans le temps</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="realisation">
+        <div class="container">
+            <h2>Réalisation</h2>
+            <div class="content">
+                <div class="intro-grid">
+                    <div class="card">
+                        <h3>Environnement de Développement</h3>
+                        <p>Visual Studio pour l'application web, Android Studio pour l'application mobile</p>
+                    </div>
+                    <div class="card">
+                        <h3>Technologies Utilisées</h3>
+                        <p>Frontend: HTML/CSS, jQuery, Bootstrap<br>Backend: ASP.NET</p>
+                    </div>
+                    <div class="card">
+                        <h3>Architecture</h3>
+                        <p>Architecture 3 tiers: Présentation, Traitement, Accès aux données</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion">
+        <div class="container">
+            <h2>Conclusion et Perspectives</h2>
+            <div class="content">
+                <div class="conclusion-content">
+                    <div class="conclusion-item">
+                        <h3>Objectif Atteint</h3>
+                        <p>Nous avons développé avec succès une application Web et mobile pour le contrôle des équipements de sécurité.</p>
+                    </div>
+                    <div class="conclusion-item">
+                        <h3>Acquis</h3>
+                        <p>Découverte et maîtrise du langage de programmation ASP.NET.</p>
+                    </div>
+                    <div class="conclusion-item">
+                        <h3>Perspectives</h3>
+                        <p>Développement d'une application mobile iOS et mise en place d'un système de notifications avec alertes de contrôle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Présentation PFE - Développement d'une Application Web Mobile pour la Gestion des Équipements de Sécurité</p>
+            <p>© 2019 - Raoua Bennasr</p>
+        </div>
+    </footer>
+</body>
+</html>
